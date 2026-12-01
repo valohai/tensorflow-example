@@ -132,7 +132,7 @@ vh pipeline run three-trainings-pipeline-w-deployment --adhoc
 These commands will execute your code and run it on Valohai's platform.
 ## Running Locally
 
-You can run all the steps of the pipeline locally. This requires Python 3.9 and specific packages, which you can install with:
+You can run all the steps of the pipeline locally. This requires Python 3.12+ and specific packages, which you can install with:
 
 ```bash
 pip install -r requirements.txt

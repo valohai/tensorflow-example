@@ -19,7 +19,7 @@ def main():
 
     valohai.prepare(
         step='train-model',
-        image='tensorflow/tensorflow:2.6.0',
+        image='tensorflow/tensorflow:2.22.0',
         default_inputs={
             'dataset': 'https://valohaidemo.blob.core.windows.net/mnist/preprocessed_mnist.npz',
         },
@@ -39,7 +39,8 @@ def main():
         x_test, y_test = f['x_test'], f['y_test']
 
     model = tf.keras.models.Sequential([
-        tf.keras.layers.Flatten(input_shape=(28, 28)),
+        tf.keras.Input(shape=(28, 28)),
+        tf.keras.layers.Flatten(),
         tf.keras.layers.Dense(128, activation='relu'),
         tf.keras.layers.Dropout(0.2),
         tf.keras.layers.Dense(10),

@@ -1,7 +1,7 @@
 ---
 - step:
     name: preprocess-dataset
-    image: python:3.9
+    image: python:3.12
     command:
       - pip install numpy valohai-utils
       - python ./preprocess_dataset.py
@@ -11,7 +11,7 @@
 
 - step:
     name: train-model
-    image: tensorflow/tensorflow:2.6.0
+    image: tensorflow/tensorflow:2.22.0
     command:
       - pip install valohai-utils
       - python ./train_model.py {parameters}
@@ -28,7 +28,7 @@
 
 - step:
     name: batch-inference
-    image: tensorflow/tensorflow:2.6.0
+    image: tensorflow/tensorflow:2.22.0
     command:
     - pip install pillow valohai-utils
     - python ./batch_inference.py
@@ -42,7 +42,7 @@
 
 - step:
     name: compare-predictions
-    image: python:3.9
+    image: python:3.12
     command:
       - pip install numpy valohai-utils
       - python ./compare_predictions.py
@@ -243,14 +243,14 @@
 
 - endpoint:
     name: greet
-    image: python:3.9
+    image: python:3.12
     port: 8000
     server-command: python -m wsgiref.simple_server
 
 - endpoint:
     name: predict-digit
     description: predict digits from image inputs ("file" parameter)
-    image: tensorflow/tensorflow:2.6.0
+    image: tensorflow/tensorflow:2.22.0
     wsgi: predict:predict
     files:
       - name: model

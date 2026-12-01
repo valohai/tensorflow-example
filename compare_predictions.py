@@ -14,7 +14,7 @@ def main():
 
     valohai.prepare(
         step='compare-predictions',
-        image='python:3.9',
+        image='python:3.12',
         default_inputs={
             'predictions': {
                 'default': None,

@@ -8,7 +8,7 @@ def main():
 
     valohai.prepare(
         step='preprocess-dataset',
-        image='python:3.9',
+        image='python:3.12',
         default_inputs={
             'dataset': 'https://valohaidemo.blob.core.windows.net/mnist/mnist.npz',
         },
